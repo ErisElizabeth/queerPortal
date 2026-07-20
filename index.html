@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MHA Queer Client Portal Prototype</title>
+    <meta
+      name="description"
+      content="Bare-bones mobile-first portal prototype for MHA queer and LGBTQIA+ clients."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="skip-link" href="#main-content">Skip to content</a>
+
+      <div class="header-bar">
+        <div>
+          <!-- EDIT: Change this label if the advisory council approves a formal portal name. -->
+          <p class="eyebrow">MHA client portal prototype</p>
+          <h1>Welcome!</h1>
+          <p class="belong">You Belong!</p>
+        </div>
+
+        <!-- EDIT: This button currently exits to Google. Change the link in script.js if needed. -->
+        <button class="quick-exit" type="button" data-quick-exit>
+          Quick Exit
+        </button>
+      </div>
+
+      <nav class="page-nav" aria-label="Portal pages">
+        <label for="pageSelect">Choose a page</label>
+        <select id="pageSelect" name="pageSelect">
+          <option value="home">Home</option>
+          <option value="alphabet-soup">Play a Game</option>
+          <option value="get-help-now">Get help now</option>
+          <option value="safe-contacts">Safe contacts inside MHA</option>
+          <option value="healthcare">Healthcare</option>
+          <option value="housing">Housing</option>
+          <option value="legal-rights">Legal rights and complaints</option>
+          <option value="recovery-resources">Recovery resources</option>
+          <option value="community-events">Community and events</option>
+          <option value="submit-resource">Submit or update a resource</option>
+        </select>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <!--
+        EDITING NOTE:
+        Each section below acts like a page. Update the text inside a section,
+        or duplicate an article with class "info-card" to add more resources.
+      -->
+
+      <section class="portal-page active" id="home" data-page-title="Home">
+        <div class="intro-panel">
+          <p class="status-tag">Discussion draft</p>
+          <h2>A simple place to start</h2>
+          <p>
+            This prototype shows how MHA could give queer and LGBTQIA+ clients
+            one calm, mobile-friendly place to find support, contacts, and
+            resource pathways.
+          </p>
+        </div>
+
+        <!-- EDIT: The button image comes from assets/rainbow.png. Change that file to update the art. -->
+        <button class="game-launch" type="button" data-open-game>
+          <span class="game-launch-copy">
+            <span class="status-tag">Prototype game</span>
+            <strong>Play a Game</strong>
+            <span>Try a few quick rounds of Alphabet Soup.</span>
+          </span>
+          <img src="assets/rainbow.png" alt="" aria-hidden="true" />
+        </button>
+
+        <div class="card-grid">
+          <article class="info-card accent-teal">
+            <h3>Low barrier</h3>
+            <p>
+              Plain language, large touch targets, and fewer steps to the next
+              right contact.
+            </p>
+          </article>
+
+          <article class="info-card accent-coral">
+            <h3>Client centered</h3>
+            <p>
+              Resource areas reflect safety, healthcare, housing, recovery,
+              legal rights, and community.
+            </p>
+          </article>
+
+          <article class="info-card accent-violet">
+            <h3>Easy to revise</h3>
+            <p>
+              Content lives in clearly marked sections so the team can edit
+              quickly as guidance changes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="alphabet-soup"
+        data-page-title="Alphabet Soup Game"
+        hidden
+      >
+        <!--
+          EDIT: Playable game content lives in script.js under alphabetSoupModules.
+          Add or update the locked station cards below when future topics are approved.
+        -->
+        <div class="section-heading">
+          <p class="status-tag">Prototype arcade</p>
+          <h2>Alphabet Soup</h2>
+          <p>
+            A fast, low-pressure game using LGBTQIA+ history, culture, and
+            community vocabulary. This demo keeps the questions broad and
+            educational so no one has to identify labels under pressure.
+          </p>
+        </div>
+
+        <div class="game-shell">
+          <div class="soup-scorecard">
+            <div>
+              <p class="status-tag">Soup counter</p>
+              <p><strong id="gameScore">0</strong> points</p>
+            </div>
+            <div class="soup-tiles" id="soupTiles" aria-label="Unlocked soup letters"></div>
+          </div>
+
+          <div class="module-grid" id="moduleList" aria-label="Playable Alphabet Soup stations"></div>
+
+          <section class="game-panel" id="gamePanel" hidden>
+            <div class="game-panel-header">
+              <div>
+                <p class="status-tag" id="gameCategory">Choose a station</p>
+                <h3 id="gameTitle">Ready when you are</h3>
+              </div>
+              <button class="secondary-button" type="button" data-close-game>
+                Stations
+              </button>
+            </div>
+
+            <p class="game-instructions" id="gameInstructions"></p>
+            <div class="game-area" id="gameArea"></div>
+
+            <div class="game-actions">
+              <button class="primary-button" type="button" data-check-game>
+                Check answers
+              </button>
+              <button class="secondary-button" type="button" data-reset-game>
+                Reset round
+              </button>
+            </div>
+
+            <p
+              class="form-message"
+              id="gameMessage"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+
+          <div class="locked-grid" aria-label="Future Alphabet Soup stations">
+            <article class="locked-card">
+              <h3>ONE, Inc. v. Olesen</h3>
+              <p>More history is being recovered.</p>
+            </article>
+
+            <article class="locked-card">
+              <h3>Annual Reminder Pickets</h3>
+              <p>More history is being recovered.</p>
+            </article>
+
+            <article class="locked-card">
+              <h3>Julius' Sip-In</h3>
+              <p>More history is being recovered.</p>
+            </article>
+
+            <article class="locked-card">
+              <h3>Stonewall</h3>
+              <p>More history is being recovered.</p>
+            </article>
+
+            <article class="locked-card">
+              <h3>Christopher Street Liberation Day</h3>
+              <p>More history is being recovered.</p>
+            </article>
+
+            <article class="locked-card">
+              <h3>AIDS Memorial Quilt</h3>
+              <p>More history is being recovered.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="get-help-now"
+        data-page-title="Get help now"
+        hidden
+      >
+        <!-- EDIT: Replace or add MHA crisis workflow details after review. -->
+        <div class="section-heading">
+          <p class="status-tag urgent">Start here</p>
+          <h2>Get help now</h2>
+          <p>
+            If there is immediate danger, use MHA's approved emergency guidance
+            for your location.
+          </p>
+        </div>
+
+        <div class="action-list">
+          <a
+            class="action-link"
+            href="tel:988?oai_link_source=model_response_hotline"
+          >
+            <span>Call 988 Suicide & Crisis Lifeline</span>
+            <strong>988</strong>
+          </a>
+
+          <a
+            class="action-link"
+            href="sms:988?oai_link_source=model_response_hotline"
+          >
+            <span>Text 988 Suicide & Crisis Lifeline</span>
+            <strong>988</strong>
+          </a>
+
+          <a
+            class="action-link"
+            href="https://988lifeline.org/chat/?oai_link_source=model_response_hotline"
+          >
+            <span>988 Lifeline web chat</span>
+            <strong>Open chat</strong>
+          </a>
+
+          <a
+            class="action-link"
+            href="https://988lifeline.org?oai_link_source=model_response_hotline"
+          >
+            <span>988 Lifeline website</span>
+            <strong>Visit site</strong>
+          </a>
+        </div>
+
+        <article class="info-card accent-gold">
+          <h3>MHA crisis contact placeholder</h3>
+          <p>
+            Add the approved internal after-hours number, same-day appointment
+            process, or warm handoff instructions here.
+          </p>
+        </article>
+      </section>
+
+      <section
+        class="portal-page"
+        id="safe-contacts"
+        data-page-title="Safe contacts inside MHA"
+        hidden
+      >
+        <!-- EDIT: Replace placeholders with approved names, roles, hours, and contact methods. -->
+        <div class="section-heading">
+          <h2>Safe contacts inside MHA</h2>
+          <p>
+            Trusted internal contacts clients can ask for without having to
+            retell their story repeatedly.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card accent-teal">
+            <h3>Client advocate</h3>
+            <p>
+              Name, pronouns, office hours, direct phone, and email go here.
+            </p>
+          </article>
+
+          <article class="info-card accent-violet">
+            <h3>Peer support lead</h3>
+            <p>Add support group details, availability, and backup contact.</p>
+          </article>
+
+          <article class="info-card accent-coral">
+            <h3>Clinical escalation contact</h3>
+            <p>
+              Add the approved contact for urgent care coordination inside MHA.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="healthcare"
+        data-page-title="Healthcare"
+        hidden
+      >
+        <!-- EDIT: Add vetted affirming providers, intake steps, insurance notes, and referral links. -->
+        <div class="section-heading">
+          <h2>Healthcare</h2>
+          <p>
+            Affirming physical, mental, and sexual health resource pathways.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card accent-teal">
+            <h3>Affirming primary care</h3>
+            <p>
+              Add provider names, referral steps, insurance notes, and
+              accessibility details.
+            </p>
+          </article>
+
+          <article class="info-card accent-gold">
+            <h3>Gender-affirming care</h3>
+            <p>
+              Add approved referral pathways, documentation needs, and waitlist
+              notes.
+            </p>
+          </article>
+
+          <article class="info-card accent-violet">
+            <h3>Sexual health</h3>
+            <p>
+              Add testing locations, prevention resources, clinic hours, and
+              confidentiality notes.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="housing"
+        data-page-title="Housing"
+        hidden
+      >
+        <!-- EDIT: Add shelters, housing navigators, eligibility notes, and client safety considerations. -->
+        <div class="section-heading">
+          <h2>Housing</h2>
+          <p>
+            Housing resources that recognize identity, safety, privacy, and
+            chosen family.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card accent-coral">
+            <h3>Emergency housing</h3>
+            <p>
+              Add approved shelter contacts, intake hours, and identity safety
+              notes.
+            </p>
+          </article>
+
+          <article class="info-card accent-teal">
+            <h3>Housing navigation</h3>
+            <p>
+              Add MHA staff contacts, partner agencies, documents needed, and
+              appointment steps.
+            </p>
+          </article>
+
+          <article class="info-card accent-gold">
+            <h3>Longer-term support</h3>
+            <p>
+              Add rental assistance, tenant support, and follow-up planning
+              resources.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="legal-rights"
+        data-page-title="Legal rights and complaints"
+        hidden
+      >
+        <!-- EDIT: Verify all legal resources before sharing. Keep this page plain and practical. -->
+        <div class="section-heading">
+          <h2>Legal rights and complaints</h2>
+          <p>
+            Plain-language pathways for discrimination concerns, records issues,
+            and complaints.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card accent-violet">
+            <h3>Client rights at MHA</h3>
+            <p>
+              Add the approved client rights summary, grievance contact, and
+              response timeline.
+            </p>
+          </article>
+
+          <article class="info-card accent-teal">
+            <h3>Legal aid referrals</h3>
+            <p>
+              Add vetted legal aid partners, eligibility criteria, and referral
+              instructions.
+            </p>
+          </article>
+
+          <article class="info-card accent-coral">
+            <h3>Complaint pathways</h3>
+            <p>
+              Add local, state, or program complaint contacts after council
+              review.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="recovery-resources"
+        data-page-title="Recovery resources"
+        hidden
+      >
+        <!-- EDIT: Add recovery meetings, harm reduction resources, and queer-affirming supports. -->
+        <div class="section-heading">
+          <h2>Recovery resources</h2>
+          <p>
+            Recovery support that respects identity, trauma history, and
+            different pathways to wellness.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="info-card accent-gold">
+            <h3>Queer-affirming meetings</h3>
+            <p>
+              Add meeting names, locations, virtual links, days, times, and
+              access notes.
+            </p>
+          </article>
+
+          <article class="info-card accent-teal">
+            <h3>Harm reduction</h3>
+            <p>
+              Add approved supplies, education contacts, overdose prevention,
+              and partner agencies.
+            </p>
+          </article>
+
+          <article class="info-card accent-violet">
+            <h3>Peer connection</h3>
+            <p>
+              Add peer support groups, recovery coaching, and low-pressure
+              community options.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="community-events"
+        data-page-title="Community and events"
+        hidden
+      >
+        <!-- EDIT: Keep dates current. Remove expired events during routine updates. -->
+        <div class="section-heading">
+          <h2>Community and events</h2>
+          <p>
+            Supportive spaces for connection, learning, rest, and celebration.
+          </p>
+        </div>
+
+        <div class="event-list">
+          <article class="event-item">
+            <p class="event-date">Add date</p>
+            <div>
+              <h3>Queer client listening session</h3>
+              <p>Add time, location, access details, and RSVP contact.</p>
+            </div>
+          </article>
+
+          <article class="event-item">
+            <p class="event-date">Add date</p>
+            <div>
+              <h3>Peer support group</h3>
+              <p>Add facilitator, meeting cadence, and who the group is for.</p>
+            </div>
+          </article>
+
+          <article class="event-item">
+            <p class="event-date">Add date</p>
+            <div>
+              <h3>Community resource table</h3>
+              <p>
+                Add partner agencies, resource focus, and transportation notes.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="portal-page"
+        id="submit-resource"
+        data-page-title="Submit or update a resource"
+        hidden
+      >
+        <!-- EDIT: Replace this demo form with the approved intake process before launch. -->
+        <div class="section-heading">
+          <h2>Submit or update a resource</h2>
+          <p>
+            For the prototype, this form shows what the council could collect
+            from staff or partners.
+          </p>
+        </div>
+
+        <form class="resource-form" id="resourceForm">
+          <label>
+            Resource name
+            <input
+              name="resourceName"
+              type="text"
+              autocomplete="organization"
+              placeholder="Example: Partner clinic"
+            />
+          </label>
+
+          <label>
+            Resource category
+            <select name="resourceCategory">
+              <option>Healthcare</option>
+              <option>Housing</option>
+              <option>Legal rights and complaints</option>
+              <option>Recovery resources</option>
+              <option>Community and events</option>
+              <option>Safe contacts inside MHA</option>
+            </select>
+          </label>
+
+          <label>
+            What should clients know?
+            <textarea
+              name="resourceNotes"
+              rows="5"
+              placeholder="Add access notes, eligibility, hours, and safety considerations."
+            ></textarea>
+          </label>
+
+          <button class="primary-button" type="submit">Save demo note</button>
+          <p
+            class="form-message"
+            id="formMessage"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Prototype for discussion only. Replace all placeholders before client
+        use.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
